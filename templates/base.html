@@ -1,0 +1,343 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}eLibrary — GC CRPF Raipur{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+    <style>
+        :root {
+            --navy: #0B1D3A;
+            --navy-mid: #122348;
+            --navy-light: #1A3060;
+            --gold: #C9A84C;
+            --gold-light: #E8C875;
+            --cream: #FAF6EE;
+            --text-dark: #1C1C2E;
+            --text-muted: #6B7280;
+            --white: #ffffff;
+            --shadow-card: 0 4px 24px rgba(11,29,58,0.10);
+            --shadow-hover: 0 12px 40px rgba(11,29,58,0.18);
+            --radius: 14px;
+            --radius-sm: 8px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            background-color: var(--cream);
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text-dark);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* ── NAVBAR ── */
+        .navbar {
+            background: var(--navy) !important;
+            padding: 0.75rem 0;
+            border-bottom: 2px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            font-size: 1.45rem;
+            color: var(--gold) !important;
+            letter-spacing: 0.02em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .navbar-brand .brand-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--gold);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy);
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .navbar-brand span.brand-sub {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 500;
+            color: rgba(201,168,76,0.7);
+            display: block;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+        .brand-name-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .brand-name-main {
+            line-height: 1;
+            color: var(--gold);
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.78) !important;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.02em;
+            padding: 0.45rem 0.85rem !important;
+            border-radius: var(--radius-sm);
+            transition: color 0.2s, background 0.2s;
+        }
+        .nav-link:hover {
+            color: var(--gold) !important;
+            background: rgba(201,168,76,0.1);
+        }
+
+        .nav-badge {
+            background: var(--gold);
+            color: var(--navy);
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 20px;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+
+        .nav-username {
+            color: var(--gold-light) !important;
+            font-weight: 600;
+        }
+
+        .btn-nav-logout {
+            background: none;
+            border: 1.5px solid rgba(201,168,76,0.45);
+            color: rgba(255,255,255,0.78) !important;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border-radius: var(--radius-sm);
+            padding: 0.4rem 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            line-height: 1.4;
+        }
+        .btn-nav-logout:hover {
+            border-color: var(--gold);
+            color: var(--gold) !important;
+            background: rgba(201,168,76,0.08);
+        }
+
+        .navbar-toggler {
+            border-color: rgba(201,168,76,0.4);
+        }
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(201,168,76,0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* ── BUTTONS ── */
+        .btn-primary {
+            background: var(--navy);
+            border: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border-radius: var(--radius-sm);
+            letter-spacing: 0.02em;
+            transition: background 0.2s, transform 0.15s;
+        }
+        .btn-primary:hover {
+            background: var(--navy-light);
+            transform: translateY(-1px);
+        }
+        .btn-gold {
+            background: var(--gold);
+            color: var(--navy);
+            font-weight: 700;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            letter-spacing: 0.02em;
+            transition: background 0.2s, transform 0.15s;
+        }
+        .btn-gold:hover {
+            background: var(--gold-light);
+            color: var(--navy);
+            transform: translateY(-1px);
+        }
+        .btn-outline-primary {
+            border: 1.5px solid var(--navy);
+            color: var(--navy);
+            font-weight: 600;
+            font-size: 0.82rem;
+            border-radius: var(--radius-sm);
+        }
+        .btn-outline-primary:hover {
+            background: var(--navy);
+            color: #fff;
+        }
+
+        /* ── CARDS ── */
+        .book-card, .card {
+            border-radius: var(--radius);
+            border: none;
+            box-shadow: var(--shadow-card);
+            background: var(--white);
+            transition: transform 0.28s ease, box-shadow 0.28s ease;
+        }
+        .book-card:hover, .card.hover-lift:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+        }
+        .book-cover {
+            height: 220px;
+            object-fit: cover;
+            width: 100%;
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+
+        /* ── SECTION HEADING ── */
+        .section-heading {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.65rem;
+            color: var(--navy);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .section-heading::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 44px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--navy);
+            color: rgba(255,255,255,0.78);
+            padding: 36px 0 24px;
+            margin-top: 70px;
+            border-top: 2px solid var(--gold);
+        }
+        footer .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--gold);
+        }
+        footer p {
+            font-size: 0.85rem;
+            margin-bottom: 0.25rem;
+            color: rgba(255,255,255,0.65);
+        }
+        footer a {
+            color: var(--gold-light);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        footer a:hover { color: #fff; }
+        .footer-divider {
+            border-color: rgba(201,168,76,0.2);
+            margin: 18px 0;
+        }
+        .footer-links { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .footer-links a { font-size: 0.82rem; }
+
+        /* ── MAIN CONTAINER ── */
+        .main-content {
+            min-height: calc(100vh - 66px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'library:home' %}">
+                <div class="brand-icon"><i class="fas fa-book-open"></i></div>
+                <div class="brand-name-wrap">
+                    <span class="brand-name-main">eLibrary</span>
+                    <span class="brand-sub">GC CRPF Raipur</span>
+                </div>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    {% if user.is_authenticated %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'library:saved_books' %}">
+                                <i class="fas fa-bookmark me-1"></i>Saved Books
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <span class="nav-link nav-username">
+                                <i class="fas fa-shield-halved me-1" style="color:var(--gold)"></i>{{ user.username }}
+                            </span>
+                        </li>
+                        <li class="nav-item">
+                            <form method="post" action="{% url 'accounts:logout' %}" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-nav-logout">
+                                    <i class="fas fa-right-from-bracket me-1"></i>Logout
+                                </button>
+                            </form>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'accounts:login' %}">
+                                <i class="fas fa-right-to-bracket me-1"></i>Login
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link btn btn-gold ms-1 px-3" href="{% url 'accounts:signup' %}" style="color:var(--navy)!important;">
+                                <i class="fas fa-user-plus me-1"></i>Sign Up
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container text-center">
+            <div class="footer-brand mb-2"><i class="fas fa-book-open me-2"></i>GC CRPF eLibrary</div>
+            <p>Empowering Armed Forces families through knowledge — anytime, anywhere.</p>
+            <p>Developed by <strong style="color:var(--gold-light)">SI/RO Baidyanath Pradhan</strong></p>
+            <hr class="footer-divider">
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Contact</a>
+            </div>
+            <p class="mt-3" style="font-size:0.75rem;opacity:0.45;">&copy; {{ now|date:"Y" }} eLibrary — All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

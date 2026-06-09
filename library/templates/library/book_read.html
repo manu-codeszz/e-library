@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Reading: {{ book.title }} — GC CRPF eLibrary{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <!-- Top bar -->
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <div>
+            <h5 class="fw-bold mb-0" style="font-family:'Playfair Display',serif;color:var(--navy);">
+                {{ book.title }}
+            </h5>
+            <p class="text-muted small mb-0">by {{ book.author|default:"Unknown" }}</p>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+            {% if book.is_downloadable %}
+            <a href="{% url 'library:book_download' book.pk %}" class="btn btn-outline-success btn-sm">
+                <i class="fas fa-download me-1"></i>Download
+            </a>
+            {% endif %}
+            {% if user.is_authenticated %}
+            <a href="{% url 'library:save_toggle' book.pk %}" class="btn {% if saved %}btn-saved{% else %}btn-save{% endif %} btn-sm">
+                {% if saved %}<i class="fas fa-bookmark me-1"></i>Saved{% else %}<i class="far fa-bookmark me-1"></i>Save{% endif %}
+            </a>
+            {% endif %}
+            <a href="{% url 'library:book_detail' book.pk %}" class="btn btn-outline-secondary btn-sm">
+                <i class="fas fa-arrow-left me-1"></i>Back
+            </a>
+        </div>
+    </div>
+
+    <!-- PDF Viewer -->
+    <div class="pdf-viewer-wrap">
+        <iframe src="{{ book.file.url }}" width="100%" height="100%" style="border:none;" title="{{ book.title }}"></iframe>
+    </div>
+
+    <p class="text-muted small mt-2 text-end">
+        <i class="fas fa-eye me-1"></i>Downloads: {{ book.download_count }}
+    </p>
+</div>
+
+<style>
+.pdf-viewer-wrap {
+    width: 100%;
+    height: 82vh;
+    min-height: 500px;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(11,29,58,0.14);
+    border: 1px solid rgba(11,29,58,0.08);
+    background: #f5f5f5;
+}
+.btn-save {
+    border: 1.5px solid var(--navy);
+    color: var(--navy);
+    font-weight: 600;
+    border-radius: 8px;
+    background: none;
+    transition: all 0.2s;
+}
+.btn-save:hover { background: var(--navy); color: #fff; }
+.btn-saved {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border: 1.5px solid #a5d6a7;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+@media (max-width: 576px) {
+    .pdf-viewer-wrap { height: 70vh; min-height: 380px; }
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,831 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Home — GC CRPF eLibrary{% endblock %}
+
+{% block content %}
+
+<!-- ═══════════════════════════════════════════════
+     HERO SECTION
+════════════════════════════════════════════════ -->
+<section class="hero-section">
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-pattern"></div>
+
+    <div class="container hero-inner">
+        <div class="row align-items-center min-vh-hero">
+
+            <!-- Left: Text + Search -->
+            <div class="col-lg-6 col-12 hero-text-col">
+                <div class="hero-eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    Armed Forces Digital Library
+                </div>
+                <h1 class="hero-title">
+                    Your Gateway to<br>
+                    <span class="hero-title-accent">Knowledge &amp; Growth</span>
+                </h1>
+                <p class="hero-subtitle">
+                    A curated collection of books for CRPF personnel and their families.
+                    Read, save, and explore — wherever you are.
+                </p>
+
+                <!-- Search Form -->
+                <form method="get" action="{% url 'library:book_list' %}" class="hero-search-form">
+                    <div class="hero-search-wrap">
+                        <i class="fas fa-search hero-search-icon"></i>
+                        <input
+                            type="search"
+                            name="q"
+                            placeholder="Search books, authors, categories..."
+                            class="hero-search-input"
+                            aria-label="Search books"
+                        >
+                        <button type="submit" class="hero-search-btn">
+                            Search
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Stats Row -->
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="stat-num">500+</span>
+                        <span class="stat-label">Books</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="stat-num">20+</span>
+                        <span class="stat-label">Categories</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="stat-num">Free</span>
+                        <span class="stat-label">Access</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Visual + Logo -->
+            <div class="col-lg-6 col-12 hero-visual-col">
+                <div class="hero-logo-badge">
+                    <img src="{% static 'images/crpf logo.png' %}" alt="CRPF Logo" class="hero-logo-img">
+                </div>
+                {% if hero_image %}
+                    <img src="{% static 'images/public.png' %}" alt="" class="hero-illustration" aria-hidden="true">
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Decorative bottom wave -->
+    <div class="hero-wave">
+        <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <path d="M0 0 C360 60 1080 60 1440 0 L1440 60 L0 60 Z" fill="#FAF6EE"/>
+        </svg>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     FEATURED BOOKS — Horizontal Scroll Carousel
+     (max 30 books from view)
+════════════════════════════════════════════════ -->
+<section class="section-block container">
+    <div class="section-header">
+        <div>
+            <h2 class="section-heading">Featured Books</h2>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+            <div class="scroll-arrows" id="featured-arrows">
+                <button class="scroll-arrow-btn" onclick="scrollRow('featured-scroll', -1)" aria-label="Scroll left">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="scroll-arrow-btn" onclick="scrollRow('featured-scroll', 1)" aria-label="Scroll right">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            <a href="{% url 'library:book_list' %}" class="btn btn-outline-primary btn-sm">View All <i class="fas fa-arrow-right ms-1"></i></a>
+        </div>
+    </div>
+
+    <!-- Scroll Track -->
+    <div class="book-scroll-container">
+        <div class="book-scroll-track" id="featured-scroll">
+            {% for book in featured_books|slice:":30" %}
+            <div class="book-scroll-item">
+                <div class="book-card-modern">
+                    <a href="{% url 'library:book_detail' book.id %}" class="book-cover-link">
+                        {% if book.cover %}
+                            <img src="{{ book.cover.url }}" class="book-card-cover" alt="{{ book.title }}">
+                        {% else %}
+                            <div class="book-cover-placeholder">
+                                <i class="fas fa-book fa-3x" style="color:var(--gold);opacity:0.5;"></i>
+                            </div>
+                        {% endif %}
+                        <div class="book-cover-shine"></div>
+                    </a>
+                    <div class="book-card-body">
+                        <h5 class="book-card-title">{{ book.title|truncatechars:30 }}</h5>
+                        <p class="book-card-author">
+                            <i class="fas fa-user-pen me-1" style="color:var(--gold);font-size:0.72rem;"></i>
+                            {{ book.author|truncatechars:28 }}
+                        </p>
+                        <div class="book-card-actions">
+                            <a href="{% url 'library:book_detail' book.id %}" class="btn btn-primary btn-sm">
+                                <i class="fas fa-book-open me-1"></i>Read
+                            </a>
+                            {% if user.is_authenticated %}
+                                {% if book.id in user_saved_books %}
+                                    <a href="{% url 'library:save_toggle' book.id %}" class="btn btn-saved btn-sm">
+                                        <i class="fas fa-bookmark me-1"></i>Saved
+                                    </a>
+                                {% else %}
+                                    <a href="{% url 'library:save_toggle' book.id %}" class="btn btn-save btn-sm">
+                                        <i class="far fa-bookmark me-1"></i>Save
+                                    </a>
+                                {% endif %}
+                            {% else %}
+                                <a href="{% url 'accounts:login' %}" class="btn btn-save btn-sm">
+                                    <i class="far fa-bookmark me-1"></i>Save
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     RECENTLY ADDED — Horizontal Scroll Carousel
+     (max 20 latest books)
+════════════════════════════════════════════════ -->
+<section class="section-block container">
+    <div class="section-header">
+        <div>
+            <h2 class="section-heading">Recently Added</h2>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+            <div class="scroll-arrows" id="recent-arrows">
+                <button class="scroll-arrow-btn" onclick="scrollRow('recent-scroll', -1)" aria-label="Scroll left">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="scroll-arrow-btn" onclick="scrollRow('recent-scroll', 1)" aria-label="Scroll right">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            <a href="{% url 'library:book_list' %}" class="btn btn-outline-primary btn-sm">View All <i class="fas fa-arrow-right ms-1"></i></a>
+        </div>
+    </div>
+
+    <!-- Scroll Track -->
+    <div class="book-scroll-container">
+        <div class="book-scroll-track" id="recent-scroll">
+            {% for book in recent_books|slice:":20" %}
+            <div class="book-scroll-item book-scroll-item--recent">
+                <div class="recent-book-card">
+                    <a href="{% url 'library:book_detail' book.id %}">
+                        {% if book.cover %}
+                            <img src="{{ book.cover.url }}" class="recent-book-cover" alt="{{ book.title }}">
+                        {% else %}
+                            <div class="recent-book-placeholder">
+                                <i class="fas fa-book fa-2x" style="color:var(--gold);opacity:0.45;"></i>
+                            </div>
+                        {% endif %}
+                        <div class="recent-book-badge">
+                            <i class="fas fa-star me-1" style="font-size:0.6rem;"></i>New
+                        </div>
+                        <div class="recent-book-info">
+                            <h6 class="recent-book-title">{{ book.title|truncatechars:26 }}</h6>
+                            <p class="recent-book-author">{{ book.author|default:"Unknown"|truncatechars:22 }}</p>
+                            <span class="recent-book-read">Read Now <i class="fas fa-arrow-right ms-1" style="font-size:0.65rem;"></i></span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     CTA BANNER (Bottom)
+════════════════════════════════════════════════ -->
+{% if not user.is_authenticated %}
+<section class="container">
+    <div class="cta-banner">
+        <div class="text-center">
+            <h3 class="cta-title">Start Your Reading Journey Today</h3>
+            <p class="cta-sub">Join the eLibrary — free access for all GC CRPF Raipur personnel and families.</p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="{% url 'accounts:signup' %}" class="btn btn-gold px-4 py-2">
+                    <i class="fas fa-user-plus me-1"></i>Create Account
+                </a>
+                <a href="{% url 'accounts:login' %}" class="btn btn-outline-light px-4 py-2">
+                    <i class="fas fa-right-to-bracket me-1"></i>Login
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+
+<!-- ═══════════════════════════════════════════════
+     PAGE STYLES
+════════════════════════════════════════════════ -->
+<style>
+
+/* ── HERO ── */
+.hero-section {
+    position: relative;
+    background: linear-gradient(135deg, var(--navy) 0%, #162d56 55%, #0e213f 100%);
+    overflow: hidden;
+    padding-bottom: 0;
+}
+.hero-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 80% 60% at 70% 40%, rgba(201,168,76,0.08) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 80% at 10% 80%, rgba(201,168,76,0.05) 0%, transparent 60%);
+    pointer-events: none;
+}
+.hero-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 40px,
+            rgba(201,168,76,0.03) 40px,
+            rgba(201,168,76,0.03) 41px
+        );
+    pointer-events: none;
+}
+.hero-inner {
+    position: relative;
+    z-index: 2;
+    padding-top: 64px;
+    padding-bottom: 80px;
+}
+.min-vh-hero { min-height: 420px; }
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    background: rgba(201,168,76,0.12);
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(201,168,76,0.2);
+}
+.eyebrow-dot {
+    width: 7px; height: 7px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+}
+
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    color: #fff;
+    line-height: 1.18;
+    margin-bottom: 18px;
+}
+.hero-title-accent {
+    color: var(--gold);
+    position: relative;
+}
+.hero-subtitle {
+    color: rgba(255,255,255,0.7);
+    font-size: 1.05rem;
+    line-height: 1.65;
+    margin-bottom: 32px;
+    max-width: 460px;
+    font-weight: 300;
+}
+
+/* Search */
+.hero-search-form { margin-bottom: 36px; }
+.hero-search-wrap {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.07);
+    border: 1.5px solid rgba(201,168,76,0.35);
+    border-radius: 50px;
+    overflow: hidden;
+    max-width: 500px;
+    backdrop-filter: blur(8px);
+    transition: border-color 0.25s;
+}
+.hero-search-wrap:focus-within {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.15);
+}
+.hero-search-icon {
+    color: var(--gold);
+    padding: 0 0 0 18px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+.hero-search-input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    padding: 12px 14px;
+    min-width: 0;
+}
+.hero-search-input::placeholder { color: rgba(255,255,255,0.4); }
+.hero-search-btn {
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.85rem;
+    border: none;
+    padding: 12px 24px;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+    font-family: 'DM Sans', sans-serif;
+}
+.hero-search-btn:hover { background: var(--gold-light); }
+
+/* Stats */
+.hero-stats {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+.hero-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0 20px 0 0;
+}
+.hero-stat:first-child { padding-left: 0; }
+.stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1;
+}
+.stat-label {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 3px;
+}
+.hero-stat-divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(201,168,76,0.25);
+    margin: 0 20px 0 0;
+}
+
+/* Hero Visual */
+.hero-visual-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding-top: 20px;
+}
+.hero-logo-badge {
+    width: 160px;
+    height: 160px;
+    background: rgba(255,255,255,0.06);
+    border: 2px solid rgba(201,168,76,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.25), 0 0 0 8px rgba(201,168,76,0.06);
+}
+.hero-logo-img {
+    width: 110px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+}
+.hero-illustration {
+    position: absolute;
+    right: -30px;
+    bottom: -80px;
+    width: 380px;
+    opacity: 0.12;
+    pointer-events: none;
+}
+
+/* Wave */
+.hero-wave {
+    position: relative;
+    z-index: 2;
+    line-height: 0;
+    margin-top: -2px;
+}
+.hero-wave svg {
+    display: block;
+    width: 100%;
+    height: 60px;
+}
+
+/* ── SECTION BLOCKS ── */
+.section-block {
+    padding-top: 56px;
+    padding-bottom: 8px;
+}
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+/* ── SCROLL ARROWS ── */
+.scroll-arrows {
+    display: flex;
+    gap: 8px;
+}
+.scroll-arrow-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(11,29,58,0.18);
+    background: var(--white);
+    color: var(--navy);
+    font-size: 0.8rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(11,29,58,0.08);
+}
+.scroll-arrow-btn:hover {
+    background: var(--navy);
+    color: var(--gold);
+    border-color: var(--navy);
+}
+
+/* ── HORIZONTAL SCROLL CONTAINER ── */
+.book-scroll-container {
+    position: relative;
+    /* Fade edges on desktop */
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 2%, black 96%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 2%, black 96%, transparent 100%);
+}
+.book-scroll-track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    overflow-y: visible;
+    padding: 8px 16px 20px;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) transparent;
+}
+.book-scroll-track::-webkit-scrollbar {
+    height: 4px;
+}
+.book-scroll-track::-webkit-scrollbar-track {
+    background: transparent;
+}
+.book-scroll-track::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 4px;
+    opacity: 0.5;
+}
+
+/* ── FEATURED BOOK ITEMS in scroll ── */
+.book-scroll-item {
+    flex: 0 0 200px;    /* show ~5 on desktop, fewer on mobile */
+    min-width: 0;
+}
+@media (max-width: 991px) {
+    .book-scroll-item { flex: 0 0 175px; }
+}
+@media (max-width: 576px) {
+    .book-scroll-item { flex: 0 0 150px; }
+}
+
+.book-card-modern {
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+.book-card-modern:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+}
+.book-cover-link {
+    position: relative;
+    display: block;
+    overflow: hidden;
+}
+.book-card-cover {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+@media (max-width: 576px) {
+    .book-card-cover { height: 190px; }
+}
+.book-card-modern:hover .book-card-cover { transform: scale(1.04); }
+.book-cover-shine {
+    position: absolute;
+    top: 0; left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.15) 50%, transparent 60%);
+    pointer-events: none;
+    transition: left 0.5s ease;
+}
+.book-card-modern:hover .book-cover-shine { left: 120%; }
+
+.book-cover-placeholder {
+    width: 100%; height: 240px;
+    background: linear-gradient(135deg, #e8f0fe 0%, #f0f4ff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.book-card-body {
+    padding: 13px 14px 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+.book-card-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--navy);
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+.book-card-author {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    line-height: 1.3;
+}
+.book-card-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.book-card-actions .btn {
+    font-size: 0.75rem;
+    padding: 5px 11px;
+}
+.btn-save {
+    border: 1.5px solid var(--navy);
+    color: var(--navy);
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 8px;
+    background: none;
+    transition: all 0.2s;
+}
+.btn-save:hover {
+    background: var(--navy);
+    color: #fff;
+}
+.btn-saved {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border: 1.5px solid #a5d6a7;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 8px;
+}
+.btn-saved:hover {
+    background: #c8e6c9;
+    color: #1b5e20;
+    border-color: #81c784;
+}
+
+/* ── RECENTLY ADDED ── */
+.book-scroll-item--recent {
+    flex: 0 0 155px;
+}
+@media (max-width: 991px) {
+    .book-scroll-item--recent { flex: 0 0 138px; }
+}
+@media (max-width: 576px) {
+    .book-scroll-item--recent { flex: 0 0 120px; }
+}
+
+.recent-book-card {
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+}
+.recent-book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+.recent-book-card a { display: block; }
+.recent-book-cover {
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+    display: block;
+}
+@media (max-width: 576px) {
+    .recent-book-cover { height: 155px; }
+}
+.recent-book-placeholder {
+    width: 100%; height: 185px;
+    background: linear-gradient(135deg, #e8f0fe, #f0f4ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.recent-book-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+.recent-book-info {
+    padding: 10px 12px 13px;
+}
+.recent-book-title {
+    font-weight: 700;
+    font-size: 0.78rem;
+    color: var(--navy);
+    margin-bottom: 3px;
+    line-height: 1.3;
+}
+.recent-book-author {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    line-height: 1.2;
+}
+.recent-book-read {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--gold);
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+/* ── CTA BANNER ── */
+.cta-banner {
+    margin-top: 60px;
+    margin-bottom: 0;
+    background: linear-gradient(135deg, var(--navy) 0%, #162d56 100%);
+    border-radius: 18px;
+    padding: 56px 24px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(201,168,76,0.2);
+}
+.cta-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 80% at 80% 50%, rgba(201,168,76,0.09), transparent);
+    pointer-events: none;
+}
+.cta-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    color: #fff;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+}
+.cta-sub {
+    color: rgba(255,255,255,0.65);
+    font-size: 1rem;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+}
+.btn-outline-light {
+    border: 1.5px solid rgba(255,255,255,0.4);
+    color: #fff;
+    font-weight: 600;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: transparent;
+    transition: all 0.2s;
+}
+.btn-outline-light:hover {
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.7);
+    color: #fff;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 991px) {
+    .hero-inner { padding-top: 48px; padding-bottom: 64px; }
+    .hero-text-col { text-align: center; }
+    .hero-subtitle { margin: 0 auto 28px; }
+    .hero-search-wrap { max-width: 100%; }
+    .hero-stats { justify-content: center; }
+    .hero-visual-col { margin-top: 36px; }
+    .hero-illustration { display: none; }
+    .scroll-arrows { display: none; }  /* arrows hidden on mobile; swipe instead */
+}
+@media (max-width: 576px) {
+    .hero-title { font-size: 2rem; }
+    .hero-logo-badge { width: 120px; height: 120px; }
+    .hero-logo-img { width: 80px; }
+    .hero-search-wrap { border-radius: 12px; }
+    .hero-search-btn { padding: 12px 16px; border-radius: 0 10px 10px 0; }
+    .cta-banner { border-radius: 12px; padding: 40px 18px; }
+    .book-scroll-track { gap: 14px; padding: 8px 10px 16px; }
+    /* Show slight peek of next card on mobile */
+    .book-scroll-container {
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, black 0%, black 94%, transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, black 0%, black 94%, transparent 100%);
+    }
+}
+</style>
+
+<!-- ── SCROLL JAVASCRIPT ── -->
+<script>
+function scrollRow(trackId, direction) {
+    const track = document.getElementById(trackId);
+    const itemWidth = track.querySelector('.book-scroll-item') ?
+        track.querySelector('.book-scroll-item').offsetWidth + 20 : 220;
+    const scrollAmount = itemWidth * 3; // scroll 3 cards at a time
+    track.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+}
+
+// Touch/drag-to-scroll enhancement for desktop
+document.querySelectorAll('.book-scroll-track').forEach(track => {
+    let isDown = false, startX, scrollLeft;
+    track.addEventListener('mousedown', e => {
+        isDown = true;
+        track.style.cursor = 'grabbing';
+        startX = e.pageX - track.offsetLeft;
+        scrollLeft = track.scrollLeft;
+    });
+    track.addEventListener('mouseleave', () => { isDown = false; track.style.cursor = ''; });
+    track.addEventListener('mouseup', () => { isDown = false; track.style.cursor = ''; });
+    track.addEventListener('mousemove', e => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - track.offsetLeft;
+        const walk = (x - startX) * 1.5;
+        track.scrollLeft = scrollLeft - walk;
+    });
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ book.title }} — GC CRPF eLibrary{% endblock %}
+
+{% block content %}
+
+<section class="container py-5">
+  <div class="row align-items-start g-5">
+
+    <!-- Book Cover -->
+    <div class="col-md-4 col-lg-3 text-center">
+      <div class="detail-cover-wrap">
+        {% if book.cover %}
+          <img src="{{ book.cover.url }}" alt="{{ book.title }}" class="detail-cover-img">
+        {% else %}
+          <div class="detail-cover-placeholder">
+            <i class="fas fa-book fa-4x" style="color:var(--gold);opacity:0.4;"></i>
+          </div>
+        {% endif %}
+      </div>
+      <p class="text-muted small mt-3">
+        <i class="fas fa-download me-1 text-muted"></i>{{ book.download_count }} downloads
+      </p>
+    </div>
+
+    <!-- Book Details -->
+    <div class="col-md-8 col-lg-9">
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb" style="font-size:0.8rem;">
+          <li class="breadcrumb-item"><a href="{% url 'library:home' %}" style="color:var(--gold);">Home</a></li>
+          <li class="breadcrumb-item"><a href="{% url 'library:book_list' %}" style="color:var(--gold);">Books</a></li>
+          <li class="breadcrumb-item active text-muted">{{ book.title|truncatechars:30 }}</li>
+        </ol>
+      </nav>
+
+      <h2 class="fw-bold mb-2" style="font-family:'Playfair Display',serif;color:var(--navy);">{{ book.title }}</h2>
+
+      <div class="detail-meta mb-4">
+        <span class="detail-meta-item">
+          <i class="fas fa-user-pen" style="color:var(--gold);"></i>
+          {{ book.author|default:"Unknown Author" }}
+        </span>
+        {% if book.category %}
+        <span class="detail-meta-item">
+          <i class="fas fa-tag" style="color:var(--gold);"></i>
+          {{ book.category.name }}
+        </span>
+        {% endif %}
+        <span class="detail-meta-item">
+          <i class="fas fa-language" style="color:var(--gold);"></i>
+          {{ book.language|default:"English" }}
+        </span>
+      </div>
+
+      {% if book.description %}
+      <p class="detail-description">{{ book.description|linebreaks }}</p>
+      {% else %}
+      <p class="text-muted fst-italic">No description available.</p>
+      {% endif %}
+
+      <!-- Action Buttons -->
+      <div class="mt-4 d-flex flex-wrap gap-3">
+        <a href="{% url 'library:book_read' book.pk %}" class="btn btn-primary px-4 py-2">
+          <i class="fas fa-book-open me-2"></i>Read Online
+        </a>
+
+        {% if book.is_downloadable %}
+          <a href="{% url 'library:book_download' book.pk %}" class="btn btn-outline-success px-4 py-2">
+            <i class="fas fa-download me-2"></i>Download
+          </a>
+        {% else %}
+          <button class="btn btn-secondary px-4 py-2" disabled>
+            <i class="fas fa-ban me-2"></i>Download Disabled
+          </button>
+        {% endif %}
+
+        {% if user.is_authenticated %}
+          <a href="{% url 'library:save_toggle' book.pk %}"
+             class="btn {% if saved %}btn-saved{% else %}btn-save{% endif %} px-4 py-2">
+            {% if saved %}
+              <i class="fas fa-bookmark me-2"></i>Saved
+            {% else %}
+              <i class="far fa-bookmark me-2"></i>Save
+            {% endif %}
+          </a>
+        {% else %}
+          <a href="{% url 'accounts:login' %}?next={{ request.path }}" class="btn btn-save px-4 py-2">
+            <i class="far fa-bookmark me-2"></i>Login to Save
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.detail-cover-wrap {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(11,29,58,0.18);
+  display: inline-block;
+  width: 100%;
+}
+.detail-cover-img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  display: block;
+  border-radius: 14px;
+}
+.detail-cover-placeholder {
+  width: 100%;
+  height: 380px;
+  background: linear-gradient(135deg, #e8f0fe 0%, #f0f4ff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+}
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.detail-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  background: rgba(11,29,58,0.04);
+  padding: 5px 13px;
+  border-radius: 20px;
+  border: 1px solid rgba(11,29,58,0.08);
+}
+.detail-description {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  max-width: 680px;
+}
+.btn-save {
+  border: 1.5px solid var(--navy);
+  color: var(--navy);
+  font-weight: 600;
+  border-radius: 8px;
+  background: none;
+  transition: all 0.2s;
+}
+.btn-save:hover { background: var(--navy); color: #fff; }
+.btn-saved {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border: 1.5px solid #a5d6a7;
+  font-weight: 600;
+  border-radius: 8px;
+}
+.btn-saved:hover { background: #c8e6c9; color: #1b5e20; }
+</style>
+
+{% endblock %}
