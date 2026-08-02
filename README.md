@@ -1,134 +1,269 @@
 # 📚 GC CRPF eLibrary
 
-A web-based digital library platform developed for the **Group Centre CRPF Library** to provide digital access to books and learning resources through a secure and user-friendly web application.
+<div align="center">
 
-## 🌐 Live Demo
+![Django](https://img.shields.io/badge/Django-5.2-green)
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5-purple)
+![SQLite](https://img.shields.io/badge/Database-SQLite-blue)
+![License](https://img.shields.io/badge/License-MIT-orange)
 
-**Website:** https://crpfelibrary.pythonanywhere.com/
+A modern Digital Library Management System developed for the **Group Centre CRPF Raipur** to provide secure digital access to books, journals, and educational resources.
 
----
-
-## 🌟 Features
-
-### User Authentication
-
-* User Registration
-* User Login & Logout
-* Secure Authentication System
-
-### Digital Library
-
-* Browse available books
-* View detailed book information
-* Read books online
-* Category-wise book organization
-* Book popularity tracking
-
-### Personal Library
-
-* Save favorite books
-* Access saved books anytime
-* Personalized reading experience
-
-### Administration
-
-* Manage books through Django Admin
-* Manage categories
-* Manage users
-* Update library content dynamically
-
-### Responsive Design
-
-* Mobile-friendly interface
-* Clean and modern user interface
-* Easy navigation and accessibility
+</div>
 
 ---
 
-## 🛠️ Technology Stack
+# 🌐 Live Website
 
-### Backend
-
-* Python
-* Django
-
-### Frontend
-
-* HTML5
-* CSS3
-* Bootstrap
-
-### Database
-
-* SQLite3
-
-### Deployment
-
-* PythonAnywhere
+**https://crpfelibrary.pythonanywhere.com/**
 
 ---
 
-## 🚀 Installation
+# ✨ Features
+
+## Authentication
+
+- Secure Login
+- User Registration
+- Logout
+- Session Management
+
+---
+
+## Digital Library
+
+- Browse Books
+- Search Books
+- Book Categories
+- View Book Details
+- Read Books Online
+- Download Books (Admin Controlled)
+
+---
+
+## Personal Library
+
+- Save Favourite Books
+- Remove Saved Books
+- Continue Reading Anytime
+
+---
+
+## Admin Panel
+
+- Manage Books
+- Manage Categories
+- Upload PDFs
+- Upload Cover Images
+- Manage Users
+
+---
+
+## Responsive Design
+
+- Mobile Friendly
+- Tablet Friendly
+- Desktop Optimized
+- Modern Bootstrap UI
+
+---
+
+# 🖥 Technology Stack
+
+| Technology | Used |
+|------------|------|
+| Python | ✅ |
+| Django | ✅ |
+| HTML5 | ✅ |
+| CSS3 | ✅ |
+| Bootstrap 5 | ✅ |
+| SQLite | ✅ |
+| PythonAnywhere | ✅ |
+
+---
+
+# 📷 Screenshots
+
+## Home Page
+
+![Home](assets/home.png)
+
+---
+
+## Books Library
+
+![Books](assets/books.png)
+
+---
+
+## Book Details
+
+![Details](assets/details.png)
+
+---
+
+## Online Reading
+
+![Reader](assets/reader.png)
+
+---
+
+## Saved Books
+
+![Saved](assets/saved.png)
+
+---
+
+## Login
+
+![Login](assets/login.png)
+
+---
+
+## Django Admin
+
+![Admin](assets/admin.png)
+
+---
+
+# 🚀 Installation
 
 ```bash
 git clone https://github.com/shubham99557/eLibrary.git
+
 cd eLibrary
 
-python -m venv venv
+python -m venv .venv
+```
 
-# Windows
-venv\Scripts\activate
+### Windows
 
-# Linux/Mac
-source venv/bin/activate
+```bash
+.venv\Scripts\activate
+```
 
+### Linux / macOS
+
+```bash
+source .venv/bin/activate
+```
+
+Install dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
+Run migrations
+
+```bash
 python manage.py migrate
+```
 
+Create Superuser
+
+```bash
+python manage.py createsuperuser
+```
+
+Run Server
+
+```bash
 python manage.py runserver
+```
+
+Open
+
+```
+http://127.0.0.1:8000/
 ```
 
 ---
 
-## 📸 Key Functionalities
+# 📂 Project Structure
 
-* User Signup and Login
-* Browse Books
-* View Book Details
-* Read Books Online
-* Save Books
-* Category Management
-* Django Admin Dashboard
-
----
-
-## 🎯 Future Enhancements
-
-* Advanced Search System
-* PDF Reader Integration
-* Reading History Tracking
-* Recommendation System
-* User Profile Management
-* Analytics Dashboard
-* REST API Support
+```
+eLibrary
+│
+├── accounts
+├── library
+├── static
+├── templates
+├── media
+├── manage.py
+└── requirements.txt
+```
 
 ---
 
-## 👨‍💻 Developer
+# 📌 Current Modules
 
-**Shubham Raj**
+✔ User Authentication
 
-Software Developer | Python Developer | Django Developer
+✔ Book Management
 
-GitHub: https://github.com/shubham99557
+✔ Category Management
+
+✔ Read Online
+
+✔ Save Books
+
+✔ Download Books
+
+✔ Responsive UI
+
+✔ Admin Dashboard
 
 ---
 
-## 🏢 Project Ownership
+# 🚀 Future Scope
 
-This project was developed for the **Group Centre CRPF Library (GC CRPF)** as a digital library solution.
+- AI Book Recommendation
+- Reading Analytics
+- Reading History
+- PDF Annotation
+- Dark Mode
+- REST API
+- Email Notifications
+- QR Code Book Sharing
+- OCR Search
+- Multi-language Support
 
-The source code is shared for portfolio and demonstration purposes. Unauthorized commercial use, redistribution, or reproduction of the project without permission from the developer and/or the concerned institution is discouraged.
+---
 
-© 2026 GC CRPF eLibrary. All Rights Reserved.
+# 👨‍💻 Developer
+
+## Shubham Raj
+
+B.Tech Computer Science & Engineering
+
+Python Developer • Django Developer • Full Stack Developer
+
+GitHub
+
+https://github.com/shubham99557
+
+Portfolio
+
+https://shubham99557.github.io/portfolio/
+
+---
+
+# 🏢 Project
+
+Developed for
+
+**Group Centre CRPF Raipur**
+
+Digital Library Management System
+
+---
+
+# 📜 License
+
+This project is developed for educational and institutional purposes.
+
+Unauthorized commercial distribution or reproduction without permission is discouraged.
+
+© 2026 Shubham Raj. All Rights Reserved.
