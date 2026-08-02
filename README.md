@@ -4,7 +4,7 @@ A web-based digital library platform developed for the **Group Centre CRPF Libra
 
 ## 🌐 Live Demo
 
-**Website:** https://elibraryy.pythonanywhere.com/
+**Website:** https://crpfelibrary.pythonanywhere.com/
 
 ---
 
