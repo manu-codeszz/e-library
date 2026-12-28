@@ -1,0 +1,21 @@
+{# Needs: book, user_saved_books. Pass saved_at on the saved page to show the date and Remove. #}
+<article class="book">
+    <a href="{% url 'library:book_detail' book.pk %}" class="book-link" draggable="false">
+        {% include "library/_cover.html" %}
+        <span class="book-title">{{ book.title }}</span>
+    </a>
+    {% include "library/_author.html" %}
+    {% if saved_at %}
+        <p class="book-meta">Saved {{ saved_at|date:"d M Y" }}</p>
+        <a href="{% url 'library:save_toggle' book.pk %}" class="remove" aria-label="Remove {{ book.title }} from saved books">Remove</a>
+    {% else %}
+        <p class="book-meta">{% if book.category %}{{ book.category.name }}<br>{% endif %}{{ book.language }}, {{ book.file.name|slice:"-4:"|cut:"."|upper }}</p>
+        {% if not user.is_authenticated %}
+        <a href="{% url 'accounts:login' %}?next={% url 'library:book_detail' book.pk %}" class="save" title="Log in to save" aria-label="Log in to save {{ book.title }}"><svg class="icon"><use href="#i-bookmark"/></svg></a>
+        {% elif book.id in user_saved_books %}
+        <a href="{% url 'library:save_toggle' book.pk %}" class="save is-saved" title="Saved. Click to remove" aria-label="Remove {{ book.title }} from saved books"><svg class="icon"><use href="#i-bookmark"/></svg></a>
+        {% else %}
+        <a href="{% url 'library:save_toggle' book.pk %}" class="save" title="Save" aria-label="Save {{ book.title }}"><svg class="icon"><use href="#i-bookmark"/></svg></a>
+        {% endif %}
+    {% endif %}
+</article>

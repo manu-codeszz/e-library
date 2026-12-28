@@ -1,5 +1,7 @@
 from django.contrib import admin
-from .models import Book, SavedBook
+from .models import Book, Category, SavedBook
+
+admin.site.register(Category)
 
 @admin.register(Book)
 class BookAdmin(admin.ModelAdmin):

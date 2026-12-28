@@ -1,0 +1,2 @@
+{# The author's name runs the site's own search, so it doubles as an author filter. #}
+{% if book.author %}<a class="book-author" href="{% url 'library:book_list' %}?q={{ book.author|urlencode:'' }}" title="More by {{ book.author }}">{{ book.author }}</a>{% else %}<span class="book-author">Unknown author</span>{% endif %}

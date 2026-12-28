@@ -1,168 +1,21 @@
 {% extends "base.html" %}
-{% load static %}
 {% block title %}Saved Books — GC CRPF eLibrary{% endblock %}
 
 {% block content %}
+<div class="page-head">
+    <h1>My saved books</h1>
+    {% if saved %}<a href="{% url 'library:book_list' %}" class="btn btn-line">Browse all books</a>{% endif %}
+</div>
 
-<section class="container py-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="section-heading">
-            <i class="fas fa-bookmark me-2" style="color:var(--gold);font-size:1.2rem;"></i>
-            My Saved Books
-        </h2>
-        <a href="{% url 'library:book_list' %}" class="btn btn-outline-primary btn-sm">
-            <i class="fas fa-compass me-1"></i>Browse All Books
-        </a>
-    </div>
-
-    {% if saved %}
-        <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 g-4">
-            {% for sb in saved %}
-            <div class="col">
-                <div class="book-card-modern h-100">
-                    <a href="{% url 'library:book_detail' sb.book.pk %}" class="book-cover-link">
-                        {% if sb.book.cover %}
-                            <img src="{{ sb.book.cover.url }}" class="book-card-cover" alt="{{ sb.book.title }}">
-                        {% else %}
-                            <div class="book-cover-placeholder">
-                                <i class="fas fa-book fa-2x" style="color:var(--gold);opacity:0.5;"></i>
-                            </div>
-                        {% endif %}
-                        <div class="book-cover-shine"></div>
-                    </a>
-                    <div class="book-card-body">
-                        <h5 class="book-card-title">{{ sb.book.title|truncatechars:28 }}</h5>
-                        <p class="book-card-author">
-                            <i class="fas fa-user-pen me-1" style="color:var(--gold);font-size:0.7rem;"></i>
-                            {{ sb.book.author|default:"Unknown"|truncatechars:24 }}
-                        </p>
-                        <p class="saved-date">
-                            <i class="far fa-clock me-1"></i>{{ sb.saved_at|date:"d M Y" }}
-                        </p>
-                        <div class="book-card-actions">
-                            <a href="{% url 'library:book_detail' sb.book.pk %}" class="btn btn-primary btn-sm">
-                                <i class="fas fa-book-open me-1"></i>View
-                            </a>
-                            <a href="{% url 'library:save_toggle' sb.book.pk %}" class="btn btn-remove btn-sm">
-                                <i class="fas fa-trash me-1"></i>Remove
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            {% endfor %}
-        </div>
-    {% else %}
-        <div class="empty-state">
-            <i class="fas fa-bookmark fa-4x mb-4" style="color:var(--gold);opacity:0.25;"></i>
-            <h5 class="text-muted mb-2">No saved books yet</h5>
-            <p class="text-muted small mb-4">Start exploring and save books you'd like to read later.</p>
-            <a href="{% url 'library:book_list' %}" class="btn btn-primary px-4">
-                <i class="fas fa-compass me-2"></i>Browse Books
-            </a>
-        </div>
-    {% endif %}
-</section>
-
-<style>
-.book-card-modern {
-    border-radius: 12px;
-    overflow: hidden;
-    background: var(--white);
-    box-shadow: var(--shadow-card);
-    transition: transform 0.28s ease, box-shadow 0.28s ease;
-    display: flex;
-    flex-direction: column;
-}
-.book-card-modern:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--shadow-hover);
-}
-.book-cover-link {
-    position: relative;
-    display: block;
-    overflow: hidden;
-}
-.book-card-cover {
-    width: 100%;
-    height: 215px;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.4s ease;
-}
-.book-card-modern:hover .book-card-cover { transform: scale(1.04); }
-.book-cover-shine {
-    position: absolute;
-    top: 0; left: -60%;
-    width: 40%;
-    height: 100%;
-    background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.15) 50%, transparent 60%);
-    pointer-events: none;
-    transition: left 0.5s ease;
-}
-.book-card-modern:hover .book-cover-shine { left: 120%; }
-.book-cover-placeholder {
-    width: 100%; height: 215px;
-    background: linear-gradient(135deg, #e8f0fe 0%, #f0f4ff 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.book-card-body {
-    padding: 13px 14px 16px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-}
-.book-card-title {
-    font-family: 'Playfair Display', serif;
-    font-weight: 700;
-    font-size: 0.88rem;
-    color: var(--navy);
-    margin-bottom: 4px;
-    line-height: 1.3;
-}
-.book-card-author {
-    font-size: 0.74rem;
-    color: var(--text-muted);
-    margin-bottom: 4px;
-    line-height: 1.3;
-}
-.saved-date {
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    margin-bottom: 12px;
-}
-.book-card-actions {
-    margin-top: auto;
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-}
-.book-card-actions .btn { font-size: 0.74rem; padding: 5px 10px; }
-.btn-remove {
-    border: 1.5px solid #e53935;
-    color: #e53935;
-    background: none;
-    font-weight: 600;
-    border-radius: 8px;
-    font-size: 0.74rem;
-    transition: all 0.2s;
-}
-.btn-remove:hover { background: #e53935; color: #fff; }
-
-/* Empty state */
-.empty-state {
-    text-align: center;
-    padding: 80px 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-@media (max-width: 576px) {
-    .book-card-cover, .book-cover-placeholder { height: 175px; }
-}
-</style>
-
+{% if saved %}
+<div class="book-grid">
+    {% for sb in saved %}{% include "library/_book_card.html" with book=sb.book saved_at=sb.saved_at %}{% endfor %}
+</div>
+{% else %}
+<div class="empty">
+    <h2>No saved books yet</h2>
+    <p>Save a book and it will wait for you here.</p>
+    <a href="{% url 'library:book_list' %}" class="btn">Browse books</a>
+</div>
+{% endif %}
 {% endblock %}

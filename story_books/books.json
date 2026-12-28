@@ -1,0 +1,110 @@
+[
+  {
+    "title": "Folk-Tales of Bengal",
+    "author": "Lal Behari Day",
+    "category": "Indian folk tales",
+    "age_group": "kids",
+    "file": "folk-tales-of-bengal",
+    "source": "https://www.gutenberg.org/ebooks/38488",
+    "description": "Kings, ghosts, clever wives and talking birds: the bedtime stories told in Bengal's villages, written down in the 1880s. Illustrated by Warwick Goble."
+  },
+  {
+    "title": "Indian Fairy Tales",
+    "author": "Joseph Jacobs",
+    "category": "Indian folk tales",
+    "age_group": "kids",
+    "file": "indian-fairy-tales",
+    "source": "https://www.gutenberg.org/ebooks/7128",
+    "description": "Twenty-nine stories from across India, many drawn from the Jataka and the Panchatantra, with pictures by John D. Batten."
+  },
+  {
+    "title": "The Jungle Book",
+    "author": "Rudyard Kipling",
+    "category": "Adventure",
+    "age_group": "kids",
+    "file": "the-jungle-book",
+    "source": "https://www.gutenberg.org/ebooks/236",
+    "description": "Mowgli grows up among the wolves of the Seeonee hills, with Baloo and Bagheera to teach him and Shere Khan waiting. Includes “Rikki-Tikki-Tavi”."
+  },
+  {
+    "title": "Treasure Island",
+    "author": "Robert Louis Stevenson",
+    "category": "Adventure",
+    "age_group": "teens",
+    "file": "treasure-island",
+    "source": "https://www.gutenberg.org/ebooks/120",
+    "description": "A dead sailor's map sends young Jim Hawkins to sea with Long John Silver, and only one of them is telling the truth. Illustrated by Louis Rhead."
+  },
+  {
+    "title": "Peter Pan",
+    "author": "J. M. Barrie",
+    "category": "Adventure",
+    "age_group": "kids",
+    "file": "peter-pan",
+    "source": "https://www.gutenberg.org/ebooks/16",
+    "description": "Wendy, John and Michael fly to the Neverland, where the boy who would not grow up is at war with Captain Hook."
+  },
+  {
+    "title": "The Wonderful Wizard of Oz",
+    "author": "L. Frank Baum",
+    "category": "Adventure",
+    "age_group": "kids",
+    "file": "the-wonderful-wizard-of-oz",
+    "source": "https://www.gutenberg.org/ebooks/55",
+    "description": "A cyclone drops Dorothy and her dog Toto in a strange land. To get home she must follow the yellow brick road and ask a wizard for help."
+  },
+  {
+    "title": "Alice's Adventures in Wonderland",
+    "author": "Lewis Carroll",
+    "category": "Fairy tales",
+    "age_group": "kids",
+    "file": "alices-adventures-in-wonderland",
+    "source": "https://www.gutenberg.org/ebooks/11",
+    "description": "Alice follows a white rabbit down a hole and finds a mad tea party, a vanishing cat and a queen with a very short temper."
+  },
+  {
+    "title": "Grimms' Fairy Tales",
+    "author": "Jacob and Wilhelm Grimm",
+    "category": "Fairy tales",
+    "age_group": "kids",
+    "file": "grimms-fairy-tales",
+    "source": "https://www.gutenberg.org/ebooks/2591",
+    "description": "Hansel and Gretel, Rapunzel, Rumpelstiltskin, Tom Thumb and many more, as the Brothers Grimm collected them."
+  },
+  {
+    "title": "Andersen's Fairy Tales",
+    "author": "Hans Christian Andersen",
+    "category": "Fairy tales",
+    "age_group": "kids",
+    "file": "andersens-fairy-tales",
+    "source": "https://www.gutenberg.org/ebooks/1597",
+    "description": "The Emperor's New Clothes, The Snow Queen, The Little Match Girl and other tales by Denmark's great storyteller."
+  },
+  {
+    "title": "The Happy Prince and Other Tales",
+    "author": "Oscar Wilde",
+    "category": "Fairy tales",
+    "age_group": "kids",
+    "file": "the-happy-prince",
+    "source": "https://www.gutenberg.org/ebooks/902",
+    "description": "A golden statue gives away everything it has with the help of a swallow. Five short stories about kindness, and what it costs."
+  },
+  {
+    "title": "Three Hundred Aesop's Fables",
+    "author": "Aesop",
+    "category": "Animal stories and fables",
+    "age_group": "kids",
+    "file": "aesops-fables",
+    "source": "https://www.gutenberg.org/ebooks/21",
+    "description": "The hare and the tortoise, the fox and the grapes, the boy who cried wolf: very short stories, each with a lesson."
+  },
+  {
+    "title": "Just So Stories",
+    "author": "Rudyard Kipling",
+    "category": "Animal stories and fables",
+    "age_group": "kids",
+    "file": "just-so-stories",
+    "source": "https://www.gutenberg.org/ebooks/2781",
+    "description": "How the camel got his hump, how the leopard got his spots, and why the elephant has a trunk. Made for reading aloud."
+  }
+]

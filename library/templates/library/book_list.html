@@ -1,332 +1,45 @@
 {% extends "base.html" %}
-{% load static %}
 {% block title %}Explore Books — GC CRPF eLibrary{% endblock %}
 
 {% block content %}
+<div class="page-head">
+    <h1>Explore books</h1>
 
-<div class="container mt-5 mb-5">
-
-  <!-- Page Header -->
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <h2 class="section-heading">
-      <i class="fas fa-book me-2 text-danger" style="font-size:1.2rem;"></i>Explore Books
-    </h2>
-    <a href="{% url 'library:home' %}" class="btn btn-outline-primary btn-sm">
-      <i class="fas fa-arrow-left me-1"></i> Back to Home
-    </a>
-  </div>
-
-  <!-- Search + Filters -->
-  <form method="get" action="" class="mb-5">
-
-    <!-- Search Bar -->
-    <div class="d-flex justify-content-center mb-3">
-      <div class="search-wrap">
-        <i class="fas fa-search search-icon"></i>
-        <input
-          type="text"
-          name="q"
-          value="{{ q }}"
-          class="search-input"
-          placeholder="Search by title, author, category, language..."
-          autocomplete="off"
-        >
-        <button type="submit" class="search-btn">Search</button>
-      </div>
-    </div>
-
-    <!-- Filter Row -->
-    <div class="d-flex justify-content-center gap-2 flex-wrap">
-
-      <!-- Category Filter -->
-      <select name="category" class="filter-select" onchange="this.form.submit()">
-        <option value="">All Categories</option>
-        {% for cat in categories %}
-          <option value="{{ cat.id }}" {% if selected_cat == cat.id|stringformat:"s" %}selected{% endif %}>
-            {{ cat.name }}
-          </option>
-        {% endfor %}
-      </select>
-
-      <!-- Language Filter -->
-      <select name="language" class="filter-select" onchange="this.form.submit()">
-        <option value="">All Languages</option>
-        {% for lang in languages %}
-          <option value="{{ lang }}" {% if selected_lang == lang %}selected{% endif %}>
-            {{ lang }}
-          </option>
-        {% endfor %}
-      </select>
-
-      <!-- Clear Filters (show only when filters/search are active) -->
-      {% if q or selected_cat or selected_lang %}
-        <a href="{% url 'library:book_list' %}" class="btn btn-outline-secondary btn-sm align-self-center">
-          <i class="fas fa-times me-1"></i>Clear All
-        </a>
-      {% endif %}
-
-    </div>
-  </form>
-
-  <!-- Result count -->
-  {% if q %}
-    <p class="result-count mb-3">
-      {% with books|length as total %}
-        {% if total %}
-          Showing <strong>{{ total }}</strong> result{{ total|pluralize }} for
-          <strong>"{{ q }}"</strong>
-        {% else %}
-          No results for <strong>"{{ q }}"</strong>
+    <!-- These belong to the search form in base.html, so search and filters combine -->
+    <div class="filters">
+        <select name="category" form="search-form" onchange="this.form.submit()" aria-label="Category">
+            <option value="">All categories</option>
+            {% for cat in categories %}
+            <option value="{{ cat.id }}" {% if selected_cat == cat.id|stringformat:"s" %}selected{% endif %}>{{ cat.name }}</option>
+            {% endfor %}
+        </select>
+        <select name="language" form="search-form" onchange="this.form.submit()" aria-label="Language">
+            <option value="">All languages</option>
+            {% for lang in languages %}
+            <option value="{{ lang }}" {% if selected_lang == lang %}selected{% endif %}>{{ lang }}</option>
+            {% endfor %}
+        </select>
+        {% if q or selected_cat or selected_lang %}
+        <a href="{% url 'library:book_list' %}">Clear all</a>
         {% endif %}
-      {% endwith %}
-    </p>
-  {% endif %}
-
-  <!-- Book Grid -->
-  <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 g-4">
-    {% for book in books %}
-      <div class="col">
-        <div class="book-card-modern h-100">
-          <a href="{% url 'library:book_detail' book.pk %}" class="book-cover-link">
-            {% if book.cover %}
-              <img src="{{ book.cover.url }}" class="book-card-cover" alt="{{ book.title }}">
-            {% else %}
-              <div class="book-cover-placeholder">
-                <i class="fas fa-book fa-2x" style="color:var(--gold);opacity:0.5;"></i>
-              </div>
-            {% endif %}
-            <div class="book-cover-shine"></div>
-          </a>
-          <div class="book-card-body">
-            <h5 class="book-card-title">{{ book.title|truncatechars:28 }}</h5>
-            {% if book.author %}
-              <p class="book-card-author">
-                <i class="fas fa-user-pen me-1" style="color:var(--gold);font-size:0.7rem;"></i>
-                {{ book.author|truncatechars:26 }}
-              </p>
-            {% endif %}
-            {% if book.category %}
-              <p class="book-card-category">
-                <i class="fas fa-tag me-1" style="color:var(--gold);font-size:0.65rem;"></i>
-                {{ book.category.name|truncatechars:20 }}
-              </p>
-            {% endif %}
-            <div class="book-card-actions">
-              <a href="{% url 'library:book_detail' book.pk %}" class="btn btn-primary btn-sm">
-                <i class="fas fa-book-open me-1"></i>Read
-              </a>
-              {% if user.is_authenticated %}
-                {% if book.id in user_saved_books %}
-                  <a href="{% url 'library:save_toggle' book.id %}" class="btn btn-saved btn-sm">
-                    <i class="fas fa-check me-1"></i>Saved
-                  </a>
-                {% else %}
-                  <a href="{% url 'library:save_toggle' book.id %}" class="btn btn-save btn-sm">
-                    <i class="far fa-bookmark me-1"></i>Save
-                  </a>
-                {% endif %}
-              {% else %}
-                <a href="{% url 'accounts:login' %}" class="btn btn-save btn-sm">
-                  <i class="far fa-bookmark me-1"></i>Save
-                </a>
-              {% endif %}
-            </div>
-          </div>
-        </div>
-      </div>
-    {% empty %}
-      <div class="col-12 text-center mt-5 py-5">
-        <i class="fas fa-book-open fa-4x mb-3" style="color:var(--gold);opacity:0.3;"></i>
-        <h5 class="text-muted">No books found. Try a different search.</h5>
-        <a href="{% url 'library:book_list' %}" class="btn btn-outline-primary mt-3 btn-sm">
-          <i class="fas fa-times me-1"></i>Clear Search
-        </a>
-      </div>
-    {% endfor %}
-  </div>
-
+    </div>
 </div>
 
-<style>
-/* ── Search bar ──────────────────────────────────────────── */
-.search-wrap {
-  display: flex;
-  align-items: center;
-  border: 1.5px solid rgba(11,29,58,0.2);
-  border-radius: 50px;
-  overflow: hidden;
-  max-width: 560px;
-  width: 100%;
-  background: var(--white);
-  box-shadow: 0 2px 12px rgba(11,29,58,0.07);
-  transition: border-color 0.2s;
-}
-.search-wrap:focus-within {
-  border-color: var(--navy);
-  box-shadow: 0 0 0 3px rgba(11,29,58,0.08);
-}
-.search-icon {
-  color: var(--gold);
-  padding: 0 0 0 16px;
-  font-size: 0.88rem;
-}
-.search-input {
-  flex: 1;
-  border: none;
-  outline: none;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.9rem;
-  padding: 11px 12px;
-  color: var(--text-dark);
-  background: none;
-  min-width: 0;
-}
-.search-input::placeholder { color: var(--text-muted); }
-.search-btn {
-  background: var(--navy);
-  color: #fff;
-  border: none;
-  padding: 11px 24px;
-  font-weight: 600;
-  font-size: 0.85rem;
-  font-family: 'DM Sans', sans-serif;
-  cursor: pointer;
-  transition: background 0.2s;
-  white-space: nowrap;
-}
-.search-btn:hover { background: var(--navy-light); }
+{% if q and books %}
+<p class="result-count">Showing <b>{{ books|length }}</b> result{{ books|length|pluralize }} for “{{ q }}”</p>
+{% endif %}
 
-/* ── Filter selects ──────────────────────────────────────── */
-.filter-select {
-  border: 1.5px solid rgba(11,29,58,0.18);
-  border-radius: 50px;
-  padding: 7px 16px;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.82rem;
-  color: var(--text-dark);
-  background: var(--white);
-  outline: none;
-  cursor: pointer;
-  appearance: none;
-  -webkit-appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23666'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 12px center;
-  padding-right: 32px;
-  transition: border-color 0.2s;
-}
-.filter-select:focus { border-color: var(--navy); }
-
-/* ── Result count ────────────────────────────────────────── */
-.result-count {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-}
-
-/* ── Book cards ──────────────────────────────────────────── */
-.book-card-modern {
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--white);
-  box-shadow: var(--shadow-card);
-  transition: transform 0.28s ease, box-shadow 0.28s ease;
-  display: flex;
-  flex-direction: column;
-}
-.book-card-modern:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-hover);
-}
-.book-cover-link {
-  position: relative;
-  display: block;
-  overflow: hidden;
-}
-.book-card-cover {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.4s ease;
-}
-.book-card-modern:hover .book-card-cover { transform: scale(1.04); }
-.book-cover-shine {
-  position: absolute;
-  top: 0; left: -60%;
-  width: 40%;
-  height: 100%;
-  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.15) 50%, transparent 60%);
-  pointer-events: none;
-  transition: left 0.5s ease;
-}
-.book-card-modern:hover .book-cover-shine { left: 120%; }
-.book-cover-placeholder {
-  width: 100%; height: 220px;
-  background: linear-gradient(135deg, #e8f0fe 0%, #f0f4ff 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.book-card-body {
-  padding: 13px 14px 16px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-.book-card-title {
-  font-family: 'Playfair Display', serif;
-  font-weight: 700;
-  font-size: 0.88rem;
-  color: var(--navy);
-  margin-bottom: 4px;
-  line-height: 1.3;
-}
-.book-card-author {
-  font-size: 0.74rem;
-  color: var(--text-muted);
-  margin-bottom: 4px;
-  line-height: 1.3;
-}
-.book-card-category {
-  font-size: 0.70rem;
-  color: var(--text-muted);
-  margin-bottom: 10px;
-  line-height: 1.3;
-}
-.book-card-actions {
-  margin-top: auto;
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.book-card-actions .btn {
-  font-size: 0.74rem;
-  padding: 5px 10px;
-}
-.btn-save {
-  border: 1.5px solid var(--navy);
-  color: var(--navy);
-  font-weight: 600;
-  border-radius: 8px;
-  background: none;
-  font-size: 0.74rem;
-  transition: all 0.2s;
-}
-.btn-save:hover { background: var(--navy); color: #fff; }
-.btn-saved {
-  background: #e8f5e9;
-  color: #2e7d32;
-  border: 1.5px solid #a5d6a7;
-  font-size: 0.74rem;
-  font-weight: 600;
-  border-radius: 8px;
-}
-.btn-saved:hover { background: #c8e6c9; color: #1b5e20; }
-
-@media (max-width: 576px) {
-  .book-card-cover, .book-cover-placeholder { height: 180px; }
-  .filter-select { font-size: 0.78rem; padding: 6px 12px; }
-}
-</style>
-
+{% if books %}
+<div class="book-grid">
+    {% for book in books %}{% include "library/_book_card.html" %}{% endfor %}
+</div>
+{% elif q or selected_cat or selected_lang %}
+<div class="empty">
+    <h2>No books found{% if q %} for “{{ q }}”{% endif %}</h2>
+    <p>Try a different word, or clear the search and filters.</p>
+    <a href="{% url 'library:book_list' %}" class="btn">Clear search</a>
+</div>
+{% else %}
+<p class="empty">No books have been added yet.</p>
+{% endif %}
 {% endblock %}

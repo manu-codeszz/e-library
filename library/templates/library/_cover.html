@@ -1,0 +1,11 @@
+{# Real cover, or a cloth-bound one set from the title when none was uploaded. #}
+<span class="cover">
+    {% if book.cover %}
+        <img src="{{ book.cover.url }}" alt="" loading="lazy" draggable="false">
+    {% else %}
+        <span class="cloth cloth-{{ book.pk|stringformat:'d'|last }}" aria-hidden="true">
+            <span class="cloth-title">{{ book.title }}</span>
+            <span class="cloth-author">{{ book.author }}</span>
+        </span>
+    {% endif %}
+</span>
